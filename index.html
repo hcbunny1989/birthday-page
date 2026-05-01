@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#19120f">
+  <title>徐香茹36岁生日快乐</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #fff8e8;
+      --soft: rgba(255, 248, 232, 0.74);
+      --gold: #ffd36a;
+      --coral: #ff6f61;
+      --jade: #44c2a8;
+      --rose: #f35c8f;
+      --shadow: rgba(0, 0, 0, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background:
+        linear-gradient(146deg, #15110f 0%, #243d35 52%, #46212a 100%);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(255, 211, 106, 0.09), transparent 24%, rgba(68, 194, 168, 0.12) 68%, rgba(243, 92, 143, 0.1)),
+        repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 18px);
+      mix-blend-mode: screen;
+    }
+
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: manipulation;
+    }
+
+    .greeting {
+      position: fixed;
+      z-index: 2;
+      top: calc(env(safe-area-inset-top) + 34px);
+      left: 20px;
+      right: 20px;
+      display: grid;
+      justify-items: center;
+      gap: 12px;
+      pointer-events: none;
+      text-align: center;
+      color: var(--ink);
+      text-shadow: 0 4px 22px var(--shadow);
+    }
+
+    .greeting .kicker {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0 14px;
+      border: 1px solid rgba(255, 211, 106, 0.54);
+      border-radius: 999px;
+      background: rgba(20, 16, 15, 0.25);
+      color: var(--gold);
+      font-size: 15px;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      max-width: 960px;
+      margin: 0;
+      color: var(--ink);
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 1.08;
+    }
+
+    .name {
+      color: var(--gold);
+    }
+
+    .age {
+      color: #8ff0d2;
+    }
+
+    .wish {
+      max-width: 720px;
+      margin: 0;
+      color: var(--soft);
+      font-size: 22px;
+      line-height: 1.55;
+      font-weight: 600;
+    }
+
+    .signature {
+      position: fixed;
+      z-index: 2;
+      left: 24px;
+      right: 24px;
+      bottom: calc(env(safe-area-inset-bottom) + 24px);
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      color: rgba(255, 248, 232, 0.68);
+      font-size: 16px;
+      line-height: 1.6;
+      text-align: center;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    #fallbackScene {
+      position: fixed;
+      inset: auto 0 8vh;
+      z-index: 1;
+      display: none;
+      height: 46vh;
+      min-height: 330px;
+      perspective: 900px;
+      pointer-events: none;
+    }
+
+    .fallback-mode #fallbackScene {
+      display: grid;
+      place-items: center;
+    }
+
+    .css-cake {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      transform-style: preserve-3d;
+      animation: cssTurn 8s linear infinite;
+    }
+
+    .css-layer {
+      position: absolute;
+      left: 50%;
+      border-radius: 50%;
+      transform-style: preserve-3d;
+      transform: translateX(-50%) rotateX(68deg);
+      box-shadow: 0 18px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    .css-layer.bottom {
+      bottom: 10px;
+      width: 250px;
+      height: 250px;
+      background: linear-gradient(90deg, #ff786c, #ffd36a, #44c2a8);
+    }
+
+    .css-layer.middle {
+      bottom: 70px;
+      width: 190px;
+      height: 190px;
+      background: linear-gradient(90deg, #44c2a8, #fff1c7, #f35c8f);
+    }
+
+    .css-layer.top {
+      bottom: 122px;
+      width: 128px;
+      height: 128px;
+      background: linear-gradient(90deg, #fff1c7, #ff786c, #44c2a8);
+    }
+
+    .css-flame {
+      position: absolute;
+      left: 50%;
+      bottom: 240px;
+      width: 28px;
+      height: 44px;
+      border-radius: 50% 50% 48% 48%;
+      background: linear-gradient(#fff5b6, #ffb03b 54%, #f35c8f);
+      transform: translateX(-50%);
+      animation: flame 0.9s ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 20px rgba(255, 184, 70, 0.88));
+    }
+
+    .css-number {
+      position: absolute;
+      left: 50%;
+      bottom: 38px;
+      color: #fff8e8;
+      font-size: 86px;
+      font-weight: 900;
+      text-shadow: 0 7px 22px rgba(0, 0, 0, 0.35);
+      transform: translateX(-50%) translateZ(80px);
+    }
+
+    @keyframes cssTurn {
+      from {
+        transform: rotateY(0deg) rotateX(4deg);
+      }
+      to {
+        transform: rotateY(360deg) rotateX(4deg);
+      }
+    }
+
+    @keyframes flame {
+      from {
+        transform: translateX(-50%) scale(0.92) rotate(-4deg);
+      }
+      to {
+        transform: translateX(-50%) scale(1.08) rotate(5deg);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .greeting {
+        top: calc(env(safe-area-inset-top) + 24px);
+        left: 18px;
+        right: 18px;
+        gap: 10px;
+      }
+
+      .greeting .kicker {
+        min-height: 30px;
+        font-size: 13px;
+      }
+
+      h1 {
+        max-width: 360px;
+        font-size: 40px;
+        line-height: 1.13;
+      }
+
+      .wish {
+        max-width: 330px;
+        font-size: 17px;
+        line-height: 1.5;
+      }
+
+      .signature {
+        left: 18px;
+        right: 18px;
+        bottom: calc(env(safe-area-inset-bottom) + 18px);
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      h1 {
+        font-size: 34px;
+      }
+
+      .wish {
+        font-size: 15px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .css-cake,
+      .css-flame {
+        animation-duration: 18s;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="stage" aria-label="徐香茹36岁生日快乐 3D生日动效"></main>
+
+  <section class="greeting" aria-label="生日祝福">
+    <div class="kicker">HAPPY BIRTHDAY</div>
+    <h1>祝 <span class="name">徐香茹</span><br><span class="age">36 岁</span>生日快乐</h1>
+    <p class="wish">愿今天的光都落在你身上，愿新的一岁自在、明亮、热烈而从容。</p>
+  </section>
+
+  <div class="signature">把所有好事、好运和好心情，都送给今天的你。</div>
+
+  <div id="fallbackScene" aria-hidden="true">
+    <div class="css-cake">
+      <div class="css-flame"></div>
+      <div class="css-layer bottom"></div>
+      <div class="css-layer middle"></div>
+      <div class="css-layer top"></div>
+      <div class="css-number">36</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" crossorigin="anonymous"></script>
+  <script>
+    (() => {
+      const stage = document.getElementById("stage");
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function enableFallback() {
+        document.body.classList.add("fallback-mode");
+      }
+
+      function makeCanvasTexture({
+        lines,
+        width = 1024,
+        height = 512,
+        fill = "#fff8e8",
+        accent = "#ffd36a",
+        fontSize = 108,
+        smallSize = 48,
+        background = false
+      }) {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, width, height);
+
+        if (background) {
+          const panel = ctx.createLinearGradient(0, 0, width, height);
+          panel.addColorStop(0, "rgba(255, 211, 106, 0.16)");
+          panel.addColorStop(0.48, "rgba(68, 194, 168, 0.14)");
+          panel.addColorStop(1, "rgba(243, 92, 143, 0.18)");
+          ctx.fillStyle = panel;
+          roundedRect(ctx, 32, 32, width - 64, height - 64, 38);
+          ctx.fill();
+          ctx.strokeStyle = "rgba(255, 248, 232, 0.26)";
+          ctx.lineWidth = 4;
+          roundedRect(ctx, 32, 32, width - 64, height - 64, 38);
+          ctx.stroke();
+        }
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.shadowColor = "rgba(0, 0, 0, 0.34)";
+        ctx.shadowBlur = 18;
+        ctx.shadowOffsetY = 8;
+
+        const family = '"PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif';
+        lines.forEach((line, index) => {
+          const isAccent = Boolean(line.accent);
+          const size = line.small ? smallSize : fontSize;
+          ctx.font = `900 ${size}px ${family}`;
+          ctx.fillStyle = isAccent ? accent : fill;
+          ctx.fillText(line.text, width / 2, line.y);
+        });
+
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = 4;
+        return texture;
+      }
+
+      function roundedRect(ctx, x, y, width, height, radius) {
+        const r = Math.min(radius, width / 2, height / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + width, y, x + width, y + height, r);
+        ctx.arcTo(x + width, y + height, x, y + height, r);
+        ctx.arcTo(x, y + height, x, y, r);
+        ctx.arcTo(x, y, x + width, y, r);
+        ctx.closePath();
+      }
+
+      function init() {
+        if (!window.THREE || !stage) {
+          enableFallback();
+          return;
+        }
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.Fog(0x181210, 9, 19);
+
+        const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 80);
+        camera.position.set(0, 2.35, 8.4);
+
+        const renderer = new THREE.WebGLRenderer({
+          alpha: true,
+          antialias: true,
+          powerPreference: "high-performance"
+        });
+        renderer.setClearColor(0x000000, 0);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        stage.appendChild(renderer.domElement);
+
+        const clock = new THREE.Clock();
+        const root = new THREE.Group();
+        scene.add(root);
+
+        const ambient = new THREE.HemisphereLight(0xfff2d0, 0x1f302c, 1.55);
+        scene.add(ambient);
+
+        const keyLight = new THREE.DirectionalLight(0xfff4cf, 2.6);
+        keyLight.position.set(4.6, 7.8, 5.2);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.set(1024, 1024);
+        scene.add(keyLight);
+
+        const rimLight = new THREE.PointLight(0x44c2a8, 3.2, 16);
+        rimLight.position.set(-4.7, 3.2, 2.4);
+        scene.add(rimLight);
+
+        const roseLight = new THREE.PointLight(0xf35c8f, 2.2, 14);
+        roseLight.position.set(4.8, 2.5, 1.5);
+        scene.add(roseLight);
+
+        const floor = new THREE.Mesh(
+          new THREE.CircleGeometry(5.4, 96),
+          new THREE.MeshStandardMaterial({
+            color: 0x221611,
+            metalness: 0.05,
+            roughness: 0.76,
+            transparent: true,
+            opacity: 0.62
+          })
+        );
+        floor.rotation.x = -Math.PI / 2;
+        floor.position.y = -1.1;
+        floor.receiveShadow = true;
+        root.add(floor);
+
+        const cake = makeCake();
+        cake.position.y = -0.95;
+        root.add(cake);
+
+        const bigGreeting = makeTextPlane({
+          texture: makeCanvasTexture({
+            lines: [
+              { text: "HAPPY BIRTHDAY", y: 170, small: true },
+              { text: "徐香茹", y: 288, accent: true },
+              { text: "36 岁生日快乐", y: 398, small: true }
+            ],
+            width: 1100,
+            height: 560,
+            fontSize: 128,
+            smallSize: 54,
+            background: true
+          }),
+          width: 5.7,
+          height: 2.9
+        });
+        bigGreeting.position.set(0, 2.55, -1.8);
+        root.add(bigGreeting);
+
+        const ageBadge = makeTextPlane({
+          texture: makeCanvasTexture({
+            lines: [{ text: "36", y: 210, accent: true }],
+            width: 420,
+            height: 420,
+            fontSize: 230,
+            background: false
+          }),
+          width: 1.15,
+          height: 1.15
+        });
+        ageBadge.position.set(0, 0.95, 1.72);
+        root.add(ageBadge);
+
+        const balloons = makeBalloons();
+        root.add(balloons.group);
+
+        const confetti = makeConfetti(150);
+        root.add(confetti.group);
+
+        const burst = makeBurstPool(80);
+        root.add(burst.group);
+
+        const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
+        renderer.domElement.addEventListener("pointermove", (event) => {
+          pointer.targetX = (event.clientX / window.innerWidth - 0.5) * 0.7;
+          pointer.targetY = (event.clientY / window.innerHeight - 0.5) * 0.45;
+        }, { passive: true });
+
+        renderer.domElement.addEventListener("pointerdown", () => {
+          burst.launch();
+        }, { passive: true });
+
+        function resize() {
+          const width = window.innerWidth;
+          const height = window.innerHeight;
+          const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+          renderer.setPixelRatio(pixelRatio);
+          renderer.setSize(width, height, false);
+          camera.aspect = width / height;
+
+          if (width < 720) {
+            camera.position.set(0, 2.25, 9.3);
+            root.scale.setScalar(0.84);
+            root.position.y = -0.12;
+          } else {
+            camera.position.set(0, 2.35, 8.4);
+            root.scale.setScalar(1);
+            root.position.y = 0;
+          }
+
+          camera.updateProjectionMatrix();
+        }
+
+        window.addEventListener("resize", resize);
+        resize();
+        burst.launch();
+
+        function animate() {
+          const elapsed = clock.getElapsedTime();
+          const delta = Math.min(clock.getDelta(), 0.035);
+
+          pointer.x += (pointer.targetX - pointer.x) * 0.055;
+          pointer.y += (pointer.targetY - pointer.y) * 0.055;
+
+          root.rotation.y = Math.sin(elapsed * 0.18) * 0.13 + pointer.x;
+          root.rotation.x = -0.04 - pointer.y * 0.16;
+          cake.rotation.y += prefersReducedMotion ? 0.001 : 0.0045;
+          bigGreeting.position.y = 2.55 + Math.sin(elapsed * 0.75) * 0.05;
+          ageBadge.rotation.y = Math.sin(elapsed * 1.2) * 0.16;
+          ageBadge.position.y = 0.95 + Math.sin(elapsed * 1.8) * 0.035;
+
+          balloons.update(elapsed);
+          confetti.update(delta, elapsed);
+          burst.update(delta);
+
+          renderer.render(scene, camera);
+          requestAnimationFrame(animate);
+        }
+
+        animate();
+      }
+
+      function makeTextPlane({ texture, width, height }) {
+        const material = new THREE.MeshBasicMaterial({
+          map: texture,
+          transparent: true,
+          depthWrite: false
+        });
+        return new THREE.Mesh(new THREE.PlaneGeometry(width, height), material);
+      }
+
+      function material(color, options = {}) {
+        return new THREE.MeshStandardMaterial({
+          color,
+          metalness: options.metalness ?? 0.08,
+          roughness: options.roughness ?? 0.48,
+          emissive: options.emissive ?? 0x000000,
+          emissiveIntensity: options.emissiveIntensity ?? 0
+        });
+      }
+
+      function makeCake() {
+        const group = new THREE.Group();
+        const coral = material(0xff6f61, { roughness: 0.4 });
+        const cream = material(0xfff1c7, { roughness: 0.38 });
+        const mint = material(0x44c2a8, { roughness: 0.42 });
+        const rose = material(0xf35c8f, { roughness: 0.43 });
+        const chocolate = material(0x5a2c22, { roughness: 0.5 });
+
+        const tiers = [
+          { radius: 2.05, height: 0.58, y: 0.29, mat: coral },
+          { radius: 1.46, height: 0.52, y: 0.86, mat: mint },
+          { radius: 0.94, height: 0.48, y: 1.35, mat: rose }
+        ];
+
+        tiers.forEach((tier) => {
+          const side = new THREE.Mesh(
+            new THREE.CylinderGeometry(tier.radius, tier.radius, tier.height, 96, 1),
+            tier.mat
+          );
+          side.position.y = tier.y;
+          side.castShadow = true;
+          side.receiveShadow = true;
+          group.add(side);
+
+          const top = new THREE.Mesh(
+            new THREE.CylinderGeometry(tier.radius + 0.04, tier.radius + 0.04, 0.12, 96, 1),
+            cream
+          );
+          top.position.y = tier.y + tier.height / 2 + 0.045;
+          top.castShadow = true;
+          top.receiveShadow = true;
+          group.add(top);
+
+          const ring = new THREE.Mesh(
+            new THREE.TorusGeometry(tier.radius + 0.015, 0.055, 14, 112),
+            cream
+          );
+          ring.rotation.x = Math.PI / 2;
+          ring.position.y = tier.y + tier.height / 2 + 0.1;
+          ring.castShadow = true;
+          group.add(ring);
+        });
+
+        for (let i = 0; i < 18; i += 1) {
+          const angle = (i / 18) * Math.PI * 2;
+          const drop = new THREE.Mesh(
+            new THREE.SphereGeometry(0.075 + (i % 3) * 0.012, 18, 14),
+            cream
+          );
+          drop.scale.y = 1.55 + (i % 4) * 0.16;
+          drop.position.set(Math.cos(angle) * 2.03, 0.67 - (i % 5) * 0.035, Math.sin(angle) * 2.03);
+          drop.castShadow = true;
+          group.add(drop);
+        }
+
+        const plate = new THREE.Mesh(
+          new THREE.CylinderGeometry(2.35, 2.48, 0.14, 112, 1),
+          material(0xffd36a, { metalness: 0.42, roughness: 0.28 })
+        );
+        plate.position.y = -0.04;
+        plate.receiveShadow = true;
+        plate.castShadow = true;
+        group.add(plate);
+
+        const candleMat = material(0xfff8e8, { roughness: 0.32 });
+        const stripeMat = material(0xff6f61, { roughness: 0.34 });
+        const flameMat = new THREE.MeshBasicMaterial({
+          color: 0xffb13a,
+          transparent: true,
+          opacity: 0.96
+        });
+        const innerFlameMat = new THREE.MeshBasicMaterial({
+          color: 0xfff4a8,
+          transparent: true,
+          opacity: 0.88
+        });
+        const flameMeshes = [];
+
+        for (let i = 0; i < 6; i += 1) {
+          const angle = (i / 6) * Math.PI * 2 + Math.PI / 6;
+          const radius = i % 2 === 0 ? 0.48 : 0.7;
+          const candle = new THREE.Group();
+          candle.position.set(Math.cos(angle) * radius, 1.82, Math.sin(angle) * radius);
+
+          const body = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.58, 24, 1), candleMat);
+          body.castShadow = true;
+          candle.add(body);
+
+          for (let stripe = 0; stripe < 3; stripe += 1) {
+            const band = new THREE.Mesh(new THREE.TorusGeometry(0.047, 0.008, 8, 24), stripeMat);
+            band.rotation.x = Math.PI / 2;
+            band.position.y = -0.2 + stripe * 0.18;
+            candle.add(band);
+          }
+
+          const flame = new THREE.Mesh(new THREE.SphereGeometry(0.07, 20, 16), flameMat);
+          flame.scale.set(0.75, 1.45, 0.75);
+          flame.position.y = 0.36;
+          candle.add(flame);
+          flameMeshes.push(flame);
+
+          const inner = new THREE.Mesh(new THREE.SphereGeometry(0.038, 16, 12), innerFlameMat);
+          inner.scale.set(0.74, 1.4, 0.74);
+          inner.position.y = 0.36;
+          candle.add(inner);
+          flameMeshes.push(inner);
+
+          group.add(candle);
+        }
+
+        const sparkleMat = new THREE.MeshBasicMaterial({ color: 0xffd36a });
+        for (let i = 0; i < 28; i += 1) {
+          const angle = (i / 28) * Math.PI * 2;
+          const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.035 + (i % 4) * 0.007, 0), sparkleMat);
+          star.position.set(Math.cos(angle) * (1.05 + (i % 3) * 0.28), 1.68 + (i % 5) * 0.08, Math.sin(angle) * (1.05 + (i % 3) * 0.28));
+          star.userData.baseY = star.position.y;
+          star.userData.speed = 0.8 + (i % 5) * 0.12;
+          group.add(star);
+        }
+
+        group.userData.flameMeshes = flameMeshes;
+        const originalUpdate = group.onBeforeRender;
+        group.onBeforeRender = function rendererHook() {
+          if (typeof originalUpdate === "function") originalUpdate.apply(this, arguments);
+          const time = performance.now() * 0.001;
+          flameMeshes.forEach((flame, index) => {
+            const pulse = 1 + Math.sin(time * 6.2 + index) * 0.08;
+            flame.scale.x = (index % 2 ? 0.58 : 0.75) * pulse;
+            flame.scale.z = (index % 2 ? 0.58 : 0.75) * pulse;
+            flame.rotation.z = Math.sin(time * 5 + index) * 0.12;
+          });
+          group.children.forEach((child) => {
+            if (child.geometry && child.geometry.type === "OctahedronGeometry") {
+              child.rotation.y += 0.03;
+              child.position.y = child.userData.baseY + Math.sin(time * child.userData.speed + child.position.x) * 0.03;
+            }
+          });
+        };
+
+        const frontRibbon = new THREE.Mesh(
+          new THREE.TorusGeometry(1.42, 0.032, 10, 96, Math.PI * 0.82),
+          chocolate
+        );
+        frontRibbon.rotation.x = Math.PI / 2;
+        frontRibbon.rotation.z = Math.PI * 1.09;
+        frontRibbon.position.set(0, 0.82, 0.87);
+        group.add(frontRibbon);
+
+        return group;
+      }
+
+      function makeBalloons() {
+        const group = new THREE.Group();
+        const balloons = [];
+        const colors = [0xffd36a, 0xff6f61, 0x44c2a8, 0xf35c8f, 0xfff1c7];
+        const positions = [
+          [-3.45, 2.35, -1.1],
+          [-2.65, 3.4, -2.25],
+          [3.15, 2.75, -1.55],
+          [2.35, 3.62, -2.8],
+          [3.85, 1.95, -0.8],
+          [-3.95, 1.7, -0.55]
+        ];
+
+        positions.forEach((position, index) => {
+          const balloon = new THREE.Group();
+          const mesh = new THREE.Mesh(
+            new THREE.SphereGeometry(0.36, 32, 24),
+            material(colors[index % colors.length], { roughness: 0.35 })
+          );
+          mesh.scale.set(0.9, 1.18, 0.86);
+          mesh.castShadow = true;
+          balloon.add(mesh);
+
+          const knot = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.13, 20), material(colors[index % colors.length]));
+          knot.rotation.x = Math.PI;
+          knot.position.y = -0.43;
+          balloon.add(knot);
+
+          const curve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(0, -0.48, 0),
+            new THREE.Vector3(index % 2 ? 0.08 : -0.08, -0.9, 0.02),
+            new THREE.Vector3(index % 2 ? -0.05 : 0.05, -1.34, -0.02),
+            new THREE.Vector3(0, -1.74, 0)
+          ]);
+          const string = new THREE.Line(
+            new THREE.BufferGeometry().setFromPoints(curve.getPoints(28)),
+            new THREE.LineBasicMaterial({ color: 0xfff8e8, transparent: true, opacity: 0.58 })
+          );
+          balloon.add(string);
+
+          balloon.position.set(position[0], position[1], position[2]);
+          balloon.userData.base = balloon.position.clone();
+          balloon.userData.speed = 0.55 + index * 0.08;
+          balloon.userData.offset = index * 1.7;
+          group.add(balloon);
+          balloons.push(balloon);
+        });
+
+        return {
+          group,
+          update(time) {
+            balloons.forEach((balloon) => {
+              const offset = balloon.userData.offset;
+              balloon.position.y = balloon.userData.base.y + Math.sin(time * balloon.userData.speed + offset) * 0.16;
+              balloon.position.x = balloon.userData.base.x + Math.sin(time * 0.42 + offset) * 0.08;
+              balloon.rotation.z = Math.sin(time * 0.8 + offset) * 0.05;
+            });
+          }
+        };
+      }
+
+      function makeConfetti(count) {
+        const group = new THREE.Group();
+        const colors = [0xffd36a, 0xff6f61, 0x44c2a8, 0xf35c8f, 0xfff8e8, 0x8ff0d2];
+        const flakes = [];
+        const geometry = new THREE.BoxGeometry(0.035, 0.012, 0.13);
+
+        for (let i = 0; i < count; i += 1) {
+          const flake = new THREE.Mesh(
+            geometry,
+            new THREE.MeshStandardMaterial({
+              color: colors[i % colors.length],
+              roughness: 0.44,
+              metalness: 0.18
+            })
+          );
+          resetFlake(flake, true);
+          flake.userData.speed = 0.48 + Math.random() * 0.72;
+          flake.userData.spin = new THREE.Vector3(
+            Math.random() * 2 + 0.6,
+            Math.random() * 2.8 + 0.6,
+            Math.random() * 1.8 + 0.4
+          );
+          group.add(flake);
+          flakes.push(flake);
+        }
+
+        function resetFlake(flake, initial = false) {
+          flake.position.set(
+            (Math.random() - 0.5) * 8.2,
+            initial ? -0.6 + Math.random() * 6.4 : 4.4 + Math.random() * 1.8,
+            -2.6 + Math.random() * 4.4
+          );
+          flake.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+        }
+
+        return {
+          group,
+          update(delta, time) {
+            flakes.forEach((flake) => {
+              flake.position.y -= flake.userData.speed * delta;
+              flake.position.x += Math.sin(time * 1.4 + flake.position.z) * delta * 0.16;
+              flake.rotation.x += flake.userData.spin.x * delta;
+              flake.rotation.y += flake.userData.spin.y * delta;
+              flake.rotation.z += flake.userData.spin.z * delta;
+              if (flake.position.y < -2.2) resetFlake(flake);
+            });
+          }
+        };
+      }
+
+      function makeBurstPool(count) {
+        const group = new THREE.Group();
+        const colors = [0xffd36a, 0xff6f61, 0x44c2a8, 0xf35c8f, 0xfff8e8];
+        const particles = [];
+
+        for (let i = 0; i < count; i += 1) {
+          const mesh = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.045, 0),
+            new THREE.MeshBasicMaterial({
+              color: colors[i % colors.length],
+              transparent: true,
+              opacity: 0
+            })
+          );
+          mesh.visible = false;
+          mesh.userData.velocity = new THREE.Vector3();
+          mesh.userData.life = 0;
+          group.add(mesh);
+          particles.push(mesh);
+        }
+
+        return {
+          group,
+          launch() {
+            particles.forEach((particle, index) => {
+              const angle = (index / particles.length) * Math.PI * 2;
+              const lift = 0.8 + Math.random() * 1.6;
+              const speed = 1.2 + Math.random() * 2.3;
+              particle.position.set(0, 1.25, 1.15);
+              particle.userData.velocity.set(
+                Math.cos(angle) * speed * (0.45 + Math.random() * 0.75),
+                lift,
+                Math.sin(angle) * speed * 0.36 + 0.18
+              );
+              particle.userData.life = 0.95 + Math.random() * 0.55;
+              particle.material.opacity = 1;
+              particle.visible = true;
+            });
+          },
+          update(delta) {
+            particles.forEach((particle) => {
+              if (!particle.visible) return;
+              particle.userData.life -= delta;
+              particle.userData.velocity.y -= 1.72 * delta;
+              particle.position.addScaledVector(particle.userData.velocity, delta);
+              particle.rotation.x += delta * 4.4;
+              particle.rotation.y += delta * 5.1;
+              particle.material.opacity = Math.max(0, particle.userData.life);
+              if (particle.userData.life <= 0) particle.visible = false;
+            });
+          }
+        };
+      }
+
+      window.addEventListener("load", init, { once: true });
+      window.addEventListener("error", (event) => {
+        if (String(event.filename || "").includes("three")) enableFallback();
+      }, true);
+    })();
+  </script>
+</body>
+</html>
